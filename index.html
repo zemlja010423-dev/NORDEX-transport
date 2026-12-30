@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NORDEX Transport VTC — Віртуальна Транспортна Компанія</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        ndx: {
+                            black: '#0A0A0B',
+                            dark: '#121215',
+                            card: '#18181D',
+                            border: '#27272F',
+                            yellow: '#FACC15',
+                            yellowHover: '#EAB308',
+                            amber: '#F59E0B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0B;
+            color: #F4F4F5;
+            overflow-x: hidden;
+        }
+        .hazard-stripe {
+            background: repeating-linear-gradient(
+                -45deg,
+                #FACC15,
+                #FACC15 10px,
+                #0A0A0B 10px,
+                #0A0A0B 20px
+            );
+        }
+        .glow-yellow {
+            box-shadow: 0 0 30px rgba(250, 204, 21, 0.25);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-ndx-yellow selection:text-ndx-black">
+
+    <!-- Навігація -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 bg-ndx-black/85 backdrop-blur-md border-b border-ndx-border transition-all">
+        <div class="h-1 w-full hazard-stripe"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Логотип -->
+            <a href="#" class="flex items-center gap-3 group shrink-0">
+                <div class="px-2.5 h-11 bg-ndx-yellow rounded-xl flex items-center justify-center font-display font-black text-ndx-black text-base tracking-tighter transform group-hover:rotate-3 transition shadow-lg">
+                    NORDEX
+                </div>
+                <div>
+                    <span class="font-display font-black text-lg sm:text-xl tracking-wider text-white block leading-none whitespace-nowrap">NORDEX <span class="text-ndx-yellow">TRANSPORT</span></span>
+                    <span class="text-[11px] uppercase tracking-[0.2em] text-zinc-400 font-semibold whitespace-nowrap">Virtual Trucking Co.</span>
+                </div>
+            </a>
+
+            <!-- Меню для ПК (все в один ряд) -->
+            <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-semibold text-zinc-300 whitespace-nowrap">
+                <a href="#about" data-i18n="navAbout" class="hover:text-ndx-yellow transition whitespace-nowrap">Про компанію</a>
+                <a href="#stats" data-i18n="navStats" class="hover:text-ndx-yellow transition whitespace-nowrap">Статистика</a>
+                <a href="#fleet" data-i18n="navFleet" class="hover:text-ndx-yellow transition whitespace-nowrap">Автопарк</a>
+                <a href="#convoys" data-i18n="navConvoys" class="hover:text-ndx-yellow transition whitespace-nowrap">Конвої</a>
+                <a href="#join" data-i18n="navJoin" class="hover:text-ndx-yellow transition whitespace-nowrap">Приєднатися</a>
+            </nav>
+
+            <!-- Дії: Кнопка в один ряд + перемикач мови правіше неї -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <a href="https://discord.gg/ntUzNFf4H" target="_blank" rel="noopener noreferrer" class="discord-link bg-ndx-yellow hover:bg-ndx-yellowHover text-ndx-black font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider px-4 sm:px-5 py-2.5 rounded-lg transition shadow-lg glow-yellow whitespace-nowrap">
+                    <span data-i18n="joinBtn">Доєднатися до нас</span>
+                </a>
+
+                <button onclick="toggleLanguage()" id="langBtn" title="Switch language / Змінити мову" class="border border-ndx-border bg-ndx-card hover:border-ndx-yellow text-white px-3 py-2.5 rounded-lg text-xs font-display font-extrabold uppercase tracking-wider transition cursor-pointer whitespace-nowrap">
+                    EN
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Головний екран (Hero) -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Фонове зображення -->
+        <div class="absolute inset-0 z-0">
+            <img src="images/volvo-sunset.jpg" alt="Volvo FH NORDEX Transport" class="w-full h-full object-cover" style="object-position:35% center">
+            <div class="absolute inset-0 bg-gradient-to-r from-ndx-black/90 via-ndx-black/55 to-ndx-black/10"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-ndx-black via-transparent to-ndx-black/50"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ndx-yellow/15 border border-ndx-yellow/40 text-ndx-yellow text-xs font-bold uppercase tracking-widest mb-6">
+                    <span class="w-2 h-2 rounded-full bg-ndx-yellow animate-ping"></span>
+                    <span data-i18n="heroBadge">Набір водіїв відкрито • ETS2 & TruckersMP</span>
+                </div>
+
+                <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight leading-[1.05] text-white mb-6">
+                    <span data-i18n="heroTitle1">Швидкість. Стиль.</span> <br>
+                    <span class="text-ndx-yellow">NORDEX Transport.</span>
+                </h1>
+
+                <p data-i18n="heroSubtitle" class="text-zinc-300 text-lg sm:text-xl leading-relaxed mb-10 max-w-2xl">
+                    Сучасна віртуальна транспортна компанія. Фірмова чорно-жовта ліврея, дружнє ком'юніті, спільні рейси та розвиток компанії з нуля.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="https://discord.gg/ntUzNFf4H" target="_blank" rel="noopener noreferrer" class="discord-link bg-ndx-yellow hover:bg-ndx-yellowHover text-ndx-black font-display font-extrabold uppercase tracking-wider px-8 py-4 rounded-xl text-sm sm:text-base transition transform hover:-translate-y-0.5 glow-yellow flex items-center gap-2.5 whitespace-nowrap">
+                        <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                        <span data-i18n="joinBtn">Доєднатися до нас</span>
+                    </a>
+                    <a href="#fleet" data-i18n="viewFleetBtn" class="bg-ndx-card/90 hover:bg-zinc-800 border border-ndx-border text-white font-display font-bold uppercase tracking-wider px-8 py-4 rounded-xl text-sm sm:text-base transition whitespace-nowrap">
+                        Дивитись автопарк
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок статистики (Активних водіїв: 1, решта по 0) -->
+    <section id="stats" class="relative z-20 -mt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <div class="bg-ndx-card border border-ndx-border p-6 sm:p-8 rounded-2xl relative overflow-hidden group hover:border-ndx-yellow/60 transition">
+                <div class="absolute top-0 right-0 w-20 h-20 bg-ndx-yellow/5 rounded-bl-full"></div>
+                <span data-i18n="statDrivers" class="text-zinc-400 text-xs font-bold uppercase tracking-wider block mb-2">Активних водіїв</span>
+                <div class="font-display font-black text-3xl sm:text-4xl text-ndx-yellow">1</div>
+            </div>
+            <div class="bg-ndx-card border border-ndx-border p-6 sm:p-8 rounded-2xl relative overflow-hidden group hover:border-ndx-yellow/60 transition">
+                <div class="absolute top-0 right-0 w-20 h-20 bg-ndx-yellow/5 rounded-bl-full"></div>
+                <span data-i18n="statKm" class="text-zinc-400 text-xs font-bold uppercase tracking-wider block mb-2">Пройдено кілометрів</span>
+                <div class="font-display font-black text-3xl sm:text-4xl text-white group-hover:text-ndx-yellow transition">0</div>
+            </div>
+            <div class="bg-ndx-card border border-ndx-border p-6 sm:p-8 rounded-2xl relative overflow-hidden group hover:border-ndx-yellow/60 transition">
+                <div class="absolute top-0 right-0 w-20 h-20 bg-ndx-yellow/5 rounded-bl-full"></div>
+                <span data-i18n="statConvoys" class="text-zinc-400 text-xs font-bold uppercase tracking-wider block mb-2">Проведено конвоїв</span>
+                <div class="font-display font-black text-3xl sm:text-4xl text-white group-hover:text-ndx-yellow transition">0</div>
+            </div>
+            <div class="bg-ndx-card border border-ndx-border p-6 sm:p-8 rounded-2xl relative overflow-hidden group hover:border-ndx-yellow/60 transition">
+                <div class="absolute top-0 right-0 w-20 h-20 bg-ndx-yellow/5 rounded-bl-full"></div>
+                <span data-i18n="statDeliveries" class="text-zinc-400 text-xs font-bold uppercase tracking-wider block mb-2">Виконано рейсів</span>
+                <div class="font-display font-black text-3xl sm:text-4xl text-white group-hover:text-ndx-yellow transition">0</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Про компанію / Переваги -->
+    <section id="about" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+            <div>
+                <span data-i18n="aboutLabel" class="text-ndx-yellow font-bold text-xs uppercase tracking-[0.25em] block mb-2">Чому обирають нас</span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-white">
+                    <span data-i18n="aboutTitle">Стандарт</span> <span class="text-ndx-yellow">NORDEX</span>
+                </h2>
+            </div>
+            <p data-i18n="aboutDesc" class="text-zinc-400 max-w-md text-sm sm:text-base">
+                Ми об'єднуємо поціновувачів реалістичних вантажоперевезень, якісного тюнінгу та злагодженої їзди в колоні без зайвої бюрократії.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-ndx-card border border-ndx-border p-8 rounded-2xl hover:border-ndx-yellow/50 transition">
+                <div class="w-12 h-12 rounded-xl bg-ndx-yellow/10 border border-ndx-yellow/30 flex items-center justify-center text-ndx-yellow mb-6">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
+                </div>
+                <h3 data-i18n="feat1Title" class="font-display font-bold text-xl text-white mb-3">Спільні маршрути</h3>
+                <p data-i18n="feat1Desc" class="text-zinc-400 text-sm leading-relaxed">
+                    Поїздки мальовничими дорогами Європи та ProMods у приємній компанії однодумців.
+                </p>
+            </div>
+
+            <div class="bg-ndx-card border border-ndx-border p-8 rounded-2xl hover:border-ndx-yellow/50 transition">
+                <div class="w-12 h-12 rounded-xl bg-ndx-yellow/10 border border-ndx-yellow/30 flex items-center justify-center text-ndx-yellow mb-6">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
+                </div>
+                <h3 data-i18n="feat2Title" class="font-display font-bold text-xl text-white mb-3">Фірмовий стиль</h3>
+                <p data-i18n="feat2Desc" class="text-zinc-400 text-sm leading-relaxed">
+                    Впізнаване чорно-жовте розфарбування тягачів і напівпричепів, готові збереження та допомога з тюнінгом.
+                </p>
+            </div>
+
+            <div class="bg-ndx-card border border-ndx-border p-8 rounded-2xl hover:border-ndx-yellow/50 transition">
+                <div class="w-12 h-12 rounded-xl bg-ndx-yellow/10 border border-ndx-yellow/30 flex items-center justify-center text-ndx-yellow mb-6">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                </div>
+                <h3 data-i18n="feat3Title" class="font-display font-bold text-xl text-white mb-3">Дружній колектив</h3>
+                <p data-i18n="feat3Desc" class="text-zinc-400 text-sm leading-relaxed">
+                    Адекватна адміністрація, активний Discord-сервер, вечірні покатушки та відсутність жорстких норм пробігу.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея / Автопарк (Твої 6 скріншотів у Бранденбурзьких воріт, всі 770 HP) -->
+    <section id="fleet" class="py-24 bg-ndx-dark border-y border-ndx-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <span data-i18n="fleetLabel" class="text-ndx-yellow font-bold text-xs uppercase tracking-[0.25em] block mb-2">Галерея компанії</span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-white">
+                    <span data-i18n="fleetTitle">Наш</span> <span class="text-ndx-yellow" data-i18n="fleetTitleAccent">Автопарк</span>
+                </h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1. DAF XF -->
+                <div class="group relative rounded-2xl overflow-hidden bg-ndx-card border border-ndx-border">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="images/daf-xf.png" alt="DAF XF NORDEX" loading="lazy" width="1280" height="800" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5 flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display font-bold text-white text-lg">DAF XF</h3>
+                            <p class="text-zinc-400 text-xs">NORDEX Edition • Super Space Cab</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded bg-ndx-yellow/15 text-ndx-yellow text-xs font-bold whitespace-nowrap">770 HP</span>
+                    </div>
+                </div>
+
+                <!-- 2. Volvo FH6 -->
+                <div class="group relative rounded-2xl overflow-hidden bg-ndx-card border border-ndx-border">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="images/volvo-fh.png" alt="Volvo FH6 NORDEX" loading="lazy" width="1280" height="800" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5 flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display font-bold text-white text-lg">Volvo FH6</h3>
+                            <p class="text-zinc-400 text-xs">NORDEX Edition • Aero Globetrotter</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded bg-ndx-yellow/15 text-ndx-yellow text-xs font-bold whitespace-nowrap">770 HP</span>
+                    </div>
+                </div>
+
+                <!-- 3. Scania S -->
+                <div class="group relative rounded-2xl overflow-hidden bg-ndx-card border border-ndx-border">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="images/scania-s.png" alt="Scania S NORDEX" loading="lazy" width="1280" height="800" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5 flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display font-bold text-white text-lg">Scania S</h3>
+                            <p class="text-zinc-400 text-xs">NORDEX Edition • V8 Highline</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded bg-ndx-yellow/15 text-ndx-yellow text-xs font-bold whitespace-nowrap">770 HP</span>
+                    </div>
+                </div>
+
+                <!-- 4. Renault T -->
+                <div class="group relative rounded-2xl overflow-hidden bg-ndx-card border border-ndx-border">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="images/renault-t.png" alt="Renault T NORDEX" loading="lazy" width="1280" height="800" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5 flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display font-bold text-white text-lg">Renault T</h3>
+                            <p class="text-zinc-400 text-xs">NORDEX Edition • Evolution High</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded bg-ndx-yellow/15 text-ndx-yellow text-xs font-bold whitespace-nowrap">770 HP</span>
+                    </div>
+                </div>
+
+                <!-- 5. Mercedes New Actros -->
+                <div class="group relative rounded-2xl overflow-hidden bg-ndx-card border border-ndx-border">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="images/mercedes-actros.png" alt="Mercedes New Actros NORDEX" loading="lazy" width="1280" height="800" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5 flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display font-bold text-white text-lg">Mercedes New Actros</h3>
+                            <p class="text-zinc-400 text-xs">NORDEX Edition • GigaSpace Tuning</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded bg-ndx-yellow/15 text-ndx-yellow text-xs font-bold whitespace-nowrap">770 HP</span>
+                    </div>
+                </div>
+
+                <!-- 6. DAF XF 105 -->
+                <div class="group relative rounded-2xl overflow-hidden bg-ndx-card border border-ndx-border">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="images/daf-xf-105.png" alt="DAF XF 105 NORDEX" loading="lazy" width="1280" height="800" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5 flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display font-bold text-white text-lg">DAF XF 105</h3>
+                            <p class="text-zinc-400 text-xs">NORDEX Custom • Black & Yellow</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded bg-ndx-yellow/15 text-ndx-yellow text-xs font-bold whitespace-nowrap">770 HP</span>
+                    </div>
+                </div>
+
+                <!-- 7. Scania Streamline -->
+                <div class="group relative rounded-2xl overflow-hidden bg-ndx-card border border-ndx-border">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="images/scania-r.png" alt="Scania Streamline NORDEX" loading="lazy" width="1280" height="800" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5 flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display font-bold text-white text-lg">Scania Streamline</h3>
+                            <p class="text-zinc-400 text-xs">NORDEX Edition • Highline</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded bg-ndx-yellow/15 text-ndx-yellow text-xs font-bold whitespace-nowrap">770 HP</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Конвої (Поки що конвоїв немає) -->
+    <section id="convoys" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+            <span data-i18n="convoysLabel" class="text-ndx-yellow font-bold text-xs uppercase tracking-[0.25em] block mb-2">Розклад рейсів</span>
+            <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-white">
+                <span data-i18n="convoysTitle">Наші</span> <span class="text-ndx-yellow" data-i18n="convoysTitleAccent">Конвої</span>
+            </h2>
+        </div>
+
+        <div class="bg-ndx-card border border-dashed border-ndx-yellow/40 rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+            <div class="w-16 h-16 rounded-2xl bg-ndx-yellow/10 border border-ndx-yellow/30 flex items-center justify-center text-ndx-yellow mx-auto mb-6">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h3 data-i18n="noConvoysTitle" class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-3">
+                Поки що запланованих конвоїв немає
+            </h3>
+            <p data-i18n="noConvoysDesc" class="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
+                Ми зараз формуємо склад водіїв і готуємо маршрути для наших перших виїздів. Слідкуй за анонсами в нашому Discord-сервері, щоб не пропустити старт першого конвою NORDEX!
+            </p>
+            <a href="https://discord.gg/ntUzNFf4H" target="_blank" rel="noopener noreferrer" class="discord-link inline-flex items-center gap-2 bg-ndx-yellow/15 hover:bg-ndx-yellow hover:text-ndx-black border border-ndx-yellow text-ndx-yellow font-display font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-3.5 rounded-xl transition whitespace-nowrap">
+                <span data-i18n="notifyDiscordBtn">Слідкувати за анонсами в Discord</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Блок приєднання в Discord -->
+    <section id="join" class="py-24 bg-ndx-dark border-t border-ndx-border relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-ndx-card border border-ndx-border rounded-3xl p-8 sm:p-14 shadow-2xl text-center relative overflow-hidden">
+                <div class="h-1.5 w-full hazard-stripe absolute top-0 left-0 right-0"></div>
+                <span data-i18n="ctaLabel" class="text-ndx-yellow font-bold text-xs uppercase tracking-[0.25em] block mb-3">Стань частиною команди</span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl uppercase text-white mb-4">
+                    <span data-i18n="ctaTitle">Готовий виїхати на трасу з</span> <span class="text-ndx-yellow">NORDEX?</span>
+                </h2>
+                <p data-i18n="ctaDesc" class="text-zinc-400 text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+                    Залітай у наш офіційний Discord-сервер, знайомся з командою, забирай фірмові пресети та вирушай у рейс разом із нами!
+                </p>
+
+                <a href="https://discord.gg/ntUzNFf4H" target="_blank" rel="noopener noreferrer" class="discord-link inline-flex items-center justify-center gap-3 bg-ndx-yellow hover:bg-ndx-yellowHover text-ndx-black font-display font-black uppercase tracking-wider px-10 py-5 rounded-2xl text-base sm:text-lg transition transform hover:-translate-y-0.5 glow-yellow whitespace-nowrap">
+                    <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                    <span data-i18n="joinBtn">Доєднатися до нас</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Підвал -->
+    <footer class="bg-ndx-black border-t border-ndx-border py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="px-2 h-9 bg-ndx-yellow rounded-lg flex items-center justify-center font-display font-black text-ndx-black text-xs">
+                    NORDEX
+                </div>
+                <span class="font-display font-bold text-white tracking-wider whitespace-nowrap">NORDEX TRANSPORT VTC</span>
+            </div>
+            <p data-i18n="footerCopy" class="text-zinc-500 text-xs text-center">
+                © 2026 NORDEX Transport Virtual Trucking Company. Не пов'язано з SCS Software.
+            </p>
+            <div class="flex items-center gap-5 text-xs font-bold uppercase tracking-wider text-zinc-400 whitespace-nowrap">
+                <a href="https://discord.gg/ntUzNFf4H" target="_blank" rel="noopener noreferrer" class="discord-link hover:text-ndx-yellow transition">Discord</a>
+                <a href="https://truckersmp.com" target="_blank" rel="noopener noreferrer" class="hover:text-ndx-yellow transition">TruckersMP</a>
+                <a href="https://truckershub.in" target="_blank" rel="noopener noreferrer" class="hover:text-ndx-yellow transition">TruckersHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            uk: {
+                navAbout: "Про компанію",
+                navStats: "Статистика",
+                navFleet: "Автопарк",
+                navConvoys: "Конвої",
+                navJoin: "Приєднатися",
+                joinBtn: "Доєднатися до нас",
+                heroBadge: "Набір водіїв відкрито • ETS2 & TruckersMP",
+                heroTitle1: "Швидкість. Стиль.",
+                heroSubtitle: "Сучасна віртуальна транспортна компанія. Фірмова чорно-жовта ліврея, дружнє ком'юніті, спільні рейси та розвиток компанії з нуля.",
+                viewFleetBtn: "Дивитись автопарк",
+                statDrivers: "Активних водіїв",
+                statKm: "Пройдено кілометрів",
+                statConvoys: "Проведено конвоїв",
+                statDeliveries: "Виконано рейсів",
+                aboutLabel: "Чому обирають нас",
+                aboutTitle: "Стандарт",
+                aboutDesc: "Ми об'єднуємо поціновувачів реалістичних вантажоперевезень, якісного тюнінгу та злагодженої їзди в колоні без зайвої бюрократії.",
+                feat1Title: "Спільні маршрути",
+                feat1Desc: "Поїздки мальовничими дорогами Європи та ProMods у приємній компанії однодумців.",
+                feat2Title: "Фірмовий стиль",
+                feat2Desc: "Впізнаване чорно-жовте розфарбування тягачів і напівпричепів, готові збереження та допомога з тюнінгом.",
+                feat3Title: "Дружній колектив",
+                feat3Desc: "Адекватна адміністрація, активний Discord-сервер, вечірні покатушки та відсутність жорстких норм пробігу.",
+                fleetLabel: "Галерея компанії",
+                fleetTitle: "Наш",
+                fleetTitleAccent: "Автопарк",
+                convoysLabel: "Розклад рейсів",
+                convoysTitle: "Наші",
+                convoysTitleAccent: "Конвої",
+                noConvoysTitle: "Поки що запланованих конвоїв немає",
+                noConvoysDesc: "Ми зараз формуємо склад водіїв і готуємо маршрути для наших перших виїздів. Слідкуй за анонсами в нашому Discord-сервері, щоб не пропустити старт першого конвою NORDEX!",
+                notifyDiscordBtn: "Слідкувати за анонсами в Discord",
+                ctaLabel: "Стань частиною команди",
+                ctaTitle: "Готовий виїхати на трасу з",
+                ctaDesc: "Залітай у наш офіційний Discord-сервер, знайомся з командою, забирай фірмові пресети та вирушай у рейс разом із нами!",
+                footerCopy: "© 2026 NORDEX Transport Virtual Trucking Company. Не пов'язано з SCS Software."
+            },
+            en: {
+                navAbout: "About Us",
+                navStats: "Statistics",
+                navFleet: "Fleet",
+                navConvoys: "Convoys",
+                navJoin: "Join Us",
+                joinBtn: "Join Us",
+                heroBadge: "Driver Recruitment Open • ETS2 & TruckersMP",
+                heroTitle1: "Speed. Style.",
+                heroSubtitle: "A modern virtual trucking company. Signature black-and-yellow livery, friendly community, group hauls, and building our legacy from the ground up.",
+                viewFleetBtn: "View Fleet",
+                statDrivers: "Active Drivers",
+                statKm: "Kilometers Driven",
+                statConvoys: "Convoys Hosted",
+                statDeliveries: "Jobs Completed",
+                aboutLabel: "Why Choose Us",
+                aboutTitle: "The Standard of",
+                aboutDesc: "We bring together fans of realistic trucking, clean tuning, and coordinated convoy driving without unnecessary bureaucracy.",
+                feat1Title: "Shared Routes",
+                feat1Desc: "Scenic drives across Europe and ProMods in great company with fellow trucking enthusiasts.",
+                feat2Title: "Signature Style",
+                feat2Desc: "Distinctive black-and-yellow truck and trailer liveries, ready-to-use save presets, and tuning support.",
+                feat3Title: "Friendly Community",
+                feat3Desc: "Supportive staff, an active Discord server, chill evening drives, and no strict mileage quotas.",
+                fleetLabel: "Company Gallery",
+                fleetTitle: "Our",
+                fleetTitleAccent: "Fleet",
+                convoysLabel: "Event Schedule",
+                convoysTitle: "Our",
+                convoysTitleAccent: "Convoys",
+                noConvoysTitle: "No scheduled convoys yet",
+                noConvoysDesc: "We are currently building our driver roster and preparing routes for our very first runs. Stay tuned on our Discord server so you don't miss the launch of the first NORDEX convoy!",
+                notifyDiscordBtn: "Follow announcements on Discord",
+                ctaLabel: "Become Part of the Team",
+                ctaTitle: "Ready to hit the road with",
+                ctaDesc: "Jump into our official Discord server, meet the crew, grab our signature presets, and hit the highway with us!",
+                footerCopy: "© 2026 NORDEX Transport Virtual Trucking Company. Not affiliated with SCS Software."
+            }
+        };
+
+        let currentLang = 'uk';
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            const dict = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+            document.getElementById('langBtn').textContent = lang === 'uk' ? 'EN' : 'UA';
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'uk' ? 'en' : 'uk');
+        }
+    </script>
+</body>
+</html>
